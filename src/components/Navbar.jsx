@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Smartphone, Download, MessageSquare, ExternalLink, Send } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar({ onNavigateSection }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -52,6 +52,12 @@ export default function Navbar({ onOpenContact }) {
         {/* Brand Logo */}
         <a
           href="#about"
+          onClick={(e) => {
+            if (onNavigateSection) {
+              e.preventDefault();
+              onNavigateSection('#about');
+            }
+          }}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -99,6 +105,12 @@ export default function Navbar({ onOpenContact }) {
             <a
               key={link.name}
               href={link.href}
+              onClick={(e) => {
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection(link.href);
+                }
+              }}
               style={{
                 fontSize: '0.92rem',
                 fontWeight: '500',
@@ -128,6 +140,12 @@ export default function Navbar({ onOpenContact }) {
 
           <a
             href="#contact"
+            onClick={(e) => {
+              if (onNavigateSection) {
+                e.preventDefault();
+                onNavigateSection('#contact');
+              }
+            }}
             className="btn btn-primary btn-sm"
           >
             <span>Let's Talk</span>
@@ -176,7 +194,13 @@ export default function Navbar({ onOpenContact }) {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection(link.href);
+                }
+              }}
               style={{
                 fontSize: '1.05rem',
                 fontWeight: '600',
@@ -204,7 +228,13 @@ export default function Navbar({ onOpenContact }) {
             <a
               href="#contact"
               className="btn btn-primary"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                setMobileMenuOpen(false);
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection('#contact');
+                }
+              }}
             >
               <Send size={18} />
               <span>Get in Touch</span>

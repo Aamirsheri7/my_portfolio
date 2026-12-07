@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Smartphone, Globe, ExternalLink, Play, CheckCircle2, X, Sparkles, ShoppingBag, ShieldCheck, Zap } from 'lucide-react';
+import { Smartphone, Globe, ExternalLink, Play, CheckCircle2, X, Sparkles, FileText } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
+import InteractiveArchitectureFlow from './InteractiveArchitectureFlow';
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ onSelectProject }) {
   const [filter, setFilter] = useState('all');
   const [activeModalProject, setActiveModalProject] = useState(null);
 
@@ -10,6 +11,7 @@ export default function ProjectsSection() {
     { id: 'all', label: 'All Projects', count: projectsData.length },
     { id: 'mobile', label: 'React Native (Mobile)', count: projectsData.filter((p) => p.category === 'mobile').length },
     { id: 'web', label: 'React.js & Next.js (Web)', count: projectsData.filter((p) => p.category === 'web').length },
+    { id: 'edtech', label: 'EdTech', count: projectsData.filter((p) => p.secondaryCategory === 'edtech').length },
     { id: 'fintech', label: 'Fintech & Blockchain', count: projectsData.filter((p) => p.secondaryCategory === 'fintech').length },
     { id: 'ecommerce', label: 'E-Commerce', count: projectsData.filter((p) => p.secondaryCategory === 'ecommerce').length },
   ];
@@ -233,7 +235,8 @@ export default function ProjectsSection() {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem',
+                    flexWrap: 'wrap',
+                    gap: '0.65rem',
                     marginTop: 'auto',
                   }}
                 >
@@ -247,7 +250,7 @@ export default function ProjectsSection() {
                         background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                         color: '#fff',
                         fontWeight: '700',
-                        flex: 1,
+                        flex: '1 1 100%',
                       }}
                     >
                       <Play size={13} style={{ fill: 'currentColor' }} />
@@ -256,9 +259,18 @@ export default function ProjectsSection() {
                   )}
 
                   <button
+                    onClick={() => onSelectProject && onSelectProject(project)}
+                    className="btn btn-primary btn-sm"
+                    style={{ flex: 1, minWidth: '130px' }}
+                  >
+                    <FileText size={14} />
+                    <span>View Details</span>
+                  </button>
+
+                  <button
                     onClick={() => setActiveModalProject(project)}
                     className="btn btn-secondary btn-sm"
-                    style={{ flex: project.playStoreUrl ? 1 : 'unset', width: project.playStoreUrl ? 'auto' : '100%' }}
+                    style={{ flex: 1, minWidth: '145px' }}
                   >
                     <span>View Architecture</span>
                     <ExternalLink size={14} />
@@ -292,7 +304,7 @@ export default function ProjectsSection() {
             <div
               className="glass-card"
               style={{
-                maxWidth: '680px',
+                maxWidth: activeModalProject.architectureFlow ? '820px' : '680px',
                 width: '100%',
                 maxHeight: '90vh',
                 overflowY: 'auto',
@@ -341,6 +353,17 @@ export default function ProjectsSection() {
                 {activeModalProject.description}
               </p>
 
+              {/* Interactive System Architecture Flow (when defined) */}
+              {activeModalProject.architectureFlow && activeModalProject.architectureFlow.length > 0 && (
+                <div style={{ marginBottom: '1.75rem' }}>
+                  <InteractiveArchitectureFlow
+                    key={activeModalProject.id}
+                    nodes={activeModalProject.architectureFlow}
+                    title="System Architecture & Interactive Flow"
+                  />
+                </div>
+              )}
+
               {/* Key Implementation Highlights */}
               <div style={{ marginBottom: '1.5rem' }}>
                 <h4 style={{ fontSize: '1.1rem', color: '#fff', marginBottom: '0.85rem' }}>
@@ -382,7 +405,7 @@ export default function ProjectsSection() {
               </div>
 
               {/* Footer CTA */}
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
+              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                 {activeModalProject.playStoreUrl && (
                   <a
                     href={activeModalProject.playStoreUrl}
@@ -393,6 +416,19 @@ export default function ProjectsSection() {
                     <Play size={16} style={{ fill: 'currentColor' }} />
                     <span>View on Google Play Store</span>
                   </a>
+                )}
+                {onSelectProject && (
+                  <button
+                    onClick={() => {
+                      const proj = activeModalProject;
+                      setActiveModalProject(null);
+                      onSelectProject(proj);
+                    }}
+                    className="btn btn-primary"
+                  >
+                    <FileText size={16} />
+                    <span>View Full Details</span>
+                  </button>
                 )}
                 <button onClick={() => setActiveModalProject(null)} className="btn btn-secondary">
                   Close Window

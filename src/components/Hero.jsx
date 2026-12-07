@@ -70,7 +70,7 @@ export default function Hero({ onOpenContact }) {
               }}
             >
               Hi, I'm <strong style={{ color: '#fff' }}>Mohammad Aamir</strong> — a Software Developer with{' '}
-              <strong style={{ color: 'var(--accent-cyan-light)' }}>3 Years 10 Months</strong> of experience
+              <strong style={{ color: 'var(--accent-cyan-light)' }}>4+ Years</strong> of experience
               shipping high-performance cross-platform mobile apps (iOS & Android) and scalable React/Next.js platforms.
               Specialized in real-time WebSockets, Zustand/RTK state architectures, and complete App Store/Play Store deployments.
             </p>
@@ -293,8 +293,7 @@ export default function Hero({ onOpenContact }) {
                 </div>
                 <div style={{ paddingLeft: '1.25rem' }}>
                   <span style={{ color: '#94a3b8' }}>experience:</span>{' '}
-                  <span style={{ color: '#f59e0b' }}>3.8</span>,{' '}
-                  <span style={{ color: '#64748b' }}>// years</span>
+                  <span style={{ color: '#34d399' }}>'4+ Years'</span>,{' '}
                 </div>
                 <div style={{ paddingLeft: '1.25rem' }}>
                   <span style={{ color: '#94a3b8' }}>appsShipped:</span>{' '}

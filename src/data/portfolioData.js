@@ -1,8 +1,8 @@
 export const personalInfo = {
   name: "Mohammad Aamir",
   title: "React Native & React.js Developer",
-  experienceYears: "3 Years 10 Months",
-  experienceSummary: "Nearly 3 years in React Native & 9+ months in React.js / Next.js",
+  experienceYears: "4+ Years",
+  experienceSummary: "4+ years across React Native, React.js & Next.js",
   location: "Noida Sector-62, India",
   email: "moaamir845@gmail.com",
   phone: "+91 6395682862",
@@ -14,7 +14,7 @@ export const personalInfo = {
   stats: [
     { label: "Production Apps", value: "8+", detail: "Across iOS, Android & Web" },
     { label: "Play Store Downloads", value: "10K+", detail: "On live flagship apps" },
-    { label: "Experience", value: "3.8+ Yrs", detail: "Hands-on engineering" },
+    { label: "Experience", value: "4+ Yrs", detail: "Hands-on engineering" },
     { label: "API Latency Tuning", value: "~80ms", detail: "Optimistic UI & caching" },
   ],
 };
@@ -82,22 +82,431 @@ export const skillsData = {
 
 export const projectsData = [
   {
+    id: "gurukul-edtech",
+    title: "Gurukul — K-12 EdTech Mobile App",
+    subtitle: "Dual-Theme Learning Platform (Classes 7–12, CBSE & State Boards) • Patna, Bihar",
+    location: "Patna, Bihar",
+    category: "mobile",
+    secondaryCategory: "edtech",
+    description:
+      "Production-structured, dual-theme (Light & Pure OLED Dark) K-12 EdTech mobile platform built with React Native 0.88, Expo SDK 58, TypeScript (Strict Mode), and Tamagui v3 — unifying live interactive classrooms, recorded HD lectures, multimodal AI photo-doubt solving, practice workflows, and UPI-first checkout.",
+    overview:
+      "Built for Indian K-12 and board exam students (Classes 7–12, CBSE & State Boards) for Gurukul Coaching Centre in Patna, Bihar. Engineered from a Senior Mobile / Full-Stack perspective with strict TypeScript (0 tsc errors), a trimmed 2-theme Tamagui v3 engine for instant Light/OLED Dark switching, hardware-backed JWT security via Keychain/Keystore, landscape live interactive classrooms, a ChatGPT-style AI Doubt Tutor, and a Cashfree UPI-Intent checkout architecture.",
+    metrics: [
+      "212 → 2 Tamagui Themes",
+      "Keychain / Keystore JWT",
+      "Landscape Live + Polls",
+      "AI Photo Doubt Tutor",
+      "Cashfree UPI Intent Flow",
+    ],
+    technologies: [
+      "React Native 0.88",
+      "Expo SDK 58",
+      "Expo Router",
+      "TypeScript",
+      "Tamagui v3",
+      "Zustand",
+      "Reanimated 4",
+      "Expo SecureStore (Keychain/Keystore)",
+      "Firebase",
+      "Cashfree PG Architecture",
+    ],
+    featured: true,
+    highlights: [
+      "Trimmed @tamagui/config/v6 from 212 generated themes down to 2 semantic themes (Light & Pure OLED Dark), paired with selector-based Zustand subscriptions (useThemeStore(s => s.isDark)), memoized <AppStack />, and freezeOnBlur for instant zero-lag theme switching",
+      "Fixed Tamagui v3 Yoga layout stretch bugs on React Native by enforcing explicit 'px' font line-heights across classroom and AI modules",
+      "Implemented hardware-backed JWT & enrolled batch token protection in secureToken.ts using Expo SecureStore (iOS Keychain / Android Keystore TEE) plus android:allowBackup='false' to block ADB extraction",
+      "Engineered landscape Live Interactive Classroom (app/classes/live/[id].tsx) with auto-rotated side-drawer mode (expo-screen-orientation), YouTube Iframe player, WebView Live Chat, LivePollDrawer, and Photo Doubt submission (expo-image-picker)",
+      "Built hierarchical post-purchase Classroom (Batch -> Subject Grid -> Chapter Accordion -> Recorded Player with 1x–2x speed, progress sync, PDF notes, and 1s ClassroomSkeleton shimmer)",
+      "Delivered ChatGPT-style Gurukul AI Tutor (app/ai-chat.tsx) with Class/Board context pill, animated '+' upward Camera/Gallery popover, structured solution cards (Given -> Formula -> Steps -> Final Answer), and Reanimated history drawer (Today / Yesterday / Previous 7 Days)",
+      "Architected Cashfree PG Checkout -> Payment -> Enrollment Unlock pipeline (checkout.tsx -> payment.tsx -> success.tsx) prioritizing UPI Intent deep-linking (GPay/PhonePe/Paytm) with server-verified order sessions",
+    ],
+    architectureFlow: [
+      {
+        id: "app-shell",
+        label: "App Shell",
+        icon: "Smartphone",
+        title: "Presentation & App Shell",
+        subtitle: "Expo Router 58 + Tamagui v3 + Reanimated 4",
+        modulePath: "app/_layout.tsx • src/appRoute/AppStack.tsx",
+        description:
+          "Single root TamaguiProvider (ThemedShell) wrapping a React.memo-isolated 22-screen AppStack with freezeOnBlur: true on bottom tabs and notification deep-link hooks.",
+        points: [
+          "Trimmed @tamagui/config/v6 from 212 themes to strictly 2 semantic themes: Light (#FFFFFF/#F6F5FF) & Pure OLED Dark (#09090B/#18181B)",
+          "5-tab navigation (Home, Classes, Live, Practice, Profile) with GPU-thread Reanimated 4 drawers & animated tab pills",
+          "Enforced explicit 'px' line-heights to eliminate Tamagui v3 Yoga stretch bugs on React Native 0.88",
+        ],
+      },
+      {
+        id: "zustand-state",
+        label: "Zustand State",
+        icon: "Database",
+        title: "Selector-Based State & Persistence",
+        subtitle: "Zustand 5 + AsyncStorage Hydration + RTK",
+        modulePath: "store/useAuthStore.ts • useThemeStore.ts • useAiChatStore.ts",
+        description:
+          "Fine-grained selector subscriptions isolate re-renders across authentication, theme switching, and AI chat thread persistence.",
+        points: [
+          "useThemeStore(s => s.isDark) prevents full-tree re-renders on Light ↔ OLED Dark switches",
+          "useAuthStore persists 5-step Academic Context (Category, Class, Board, Session, Medium) via AsyncStorage",
+          "useAiChatStore groups conversation threads by Today, Yesterday, and Previous 7 Days locally",
+        ],
+      },
+      {
+        id: "secure-store",
+        label: "Keychain/Keystore JWT Security",
+        icon: "ShieldCheck",
+        title: "Hardware-Backed JWT & Access Security",
+        subtitle: "Expo SecureStore (iOS Keychain / Android Keystore TEE)",
+        modulePath: "src/services/secureToken.ts • app.json",
+        description:
+          "Sensitive JWT auth tokens and enrolled batch verification records are encrypted at the hardware security layer rather than plain AsyncStorage.",
+        points: [
+          "Uses iOS Keychain and Android Keystore Trusted Execution Environment (TEE) via expo-secure-store",
+          "Configured android:allowBackup='false' in app.json to prevent ADB backup data extraction",
+          "Verifies enrolled batch access before unlocking classroom lectures and PDF study notes",
+        ],
+      },
+      {
+        id: "live-player",
+        label: "Live Stream/YouTube Player",
+        icon: "Video",
+        title: "Live & Recorded Classroom Media Engine",
+        subtitle: "YouTube Iframe + WebView Live Chat + Orientation Lock",
+        modulePath: "app/classes/live/[id].tsx • app/classes/my-batch/[id].tsx",
+        description:
+          "Adaptive 16:9 Live & Recorded classroom engine supporting seamless portrait tabs and auto-rotated landscape side-drawer interaction.",
+        points: [
+          "Portrait tab switching + landscape side-drawer mode powered by expo-screen-orientation",
+          "Interactive LivePollDrawer, WebView YouTube Live Chat, and LiveDoubtDrawer photo upload (expo-image-picker)",
+          "Recorded Lecture Player with 1x–2x playback speed, progress sync, playlist, downloadable PDF notes, and 1s ClassroomSkeleton shimmer",
+        ],
+      },
+      {
+        id: "ai-tutor",
+        label: "AI Doubt Tutor",
+        icon: "Sparkles",
+        title: "Gurukul AI Doubt Tutor (Multimodal)",
+        subtitle: "Class Context Switcher + Photo Crop + Structured Solutions",
+        modulePath: "app/ai-chat.tsx",
+        description:
+          "ChatGPT-style AI study assistant calibrated to the student's active Class and Board syllabus with photo-doubt capture and step-by-step cards.",
+        points: [
+          "Class/Board Context Pill injects active syllabus metadata for grade-calibrated explanations",
+          "Animated '+' upward popover triggers Camera/Gallery crop for instant math/science photo doubts",
+          "Renders structured cards (Given -> Formula -> Steps -> Final Answer) with education-only guardrail UI & Reanimated history drawer",
+        ],
+      },
+      {
+        id: "cashfree-checkout",
+        label: "Cashfree Checkout Flow",
+        icon: "CreditCard",
+        title: "Cashfree PG & UPI-Intent Enrollment Pipeline",
+        subtitle: "Order Summary -> UPI Intent -> Server Verification -> Classroom Unlock",
+        modulePath: "app/classes/checkout.tsx • payment.tsx • success.tsx",
+        description:
+          "Conversion-focused Indian EdTech checkout pipeline designed around Cashfree Payment Gateway with direct UPI Intent deep-linking.",
+        points: [
+          "Direct UPI Intent deep-linking to GPay, PhonePe, and Paytm for high student checkout conversion",
+          "Server-verified order session architecture keeping Cashfree secret keys completely off the client APK",
+          "Unlocks batch access (my-batch/[id]) upon payment confirmation screen (success.tsx)",
+        ],
+      },
+    ],
+    flow: [
+      {
+        step: "01",
+        title: "Onboarding & 5-Step Academic Isolation",
+        description:
+          "Splash -> Onboarding -> OTP / Firebase Auth -> 5-Step Academic Context (Category -> Class -> Board -> Session -> Medium) validated with Formik + Yup and persisted in useAuthStore.",
+      },
+      {
+        step: "02",
+        title: "Personalized Student Home Dashboard",
+        description:
+          "Greets the student with active Batch context, Daily Streak, Today's Live Schedule, Continue Learning cards, Popular Batches, Top Teachers modal, and Daily Quiz entry.",
+      },
+      {
+        step: "03",
+        title: "Course Discovery & Cashfree Checkout",
+        description:
+          "Browse Courses -> Batch Syllabus Preview -> Order Summary (checkout.tsx) -> Cashfree PG / UPI Intent (payment.tsx) -> Enrollment Success (success.tsx) -> Unlocked Batch Classroom.",
+      },
+      {
+        step: "04",
+        title: "Daily Study Loop (Live, Recorded, AI & Practice)",
+        description:
+          "Attend Live Class (Chat, Polls, Photo Doubts) or watch Recorded HD Lectures + PDF notes -> Ask Gurukul AI Tutor with Class context + photo -> Solve Mock Tests, Daily Quizzes & PYQs.",
+      },
+    ],
+    features: [
+      {
+        title: "Instant Light & Pure OLED Dark Theme Engine",
+        description:
+          "Trimmed 212 Tamagui v3 themes down to 2 semantic themes with centralized useThemeColors() tokens and selector-based Zustand subscriptions.",
+      },
+      {
+        title: "Hardware-Backed JWT Security (Keychain / Keystore)",
+        description:
+          "Encrypts JWT tokens and enrolled batch verification via expo-secure-store with android:allowBackup='false' blocking ADB extraction.",
+      },
+      {
+        title: "Landscape Live Classroom with Polls & Photo Doubts",
+        description:
+          "Supports portrait tabs and auto-rotated landscape side-drawer mode with WebView Live Chat, LivePollDrawer, and camera/gallery doubt uploads.",
+      },
+      {
+        title: "Recorded Lecture Hierarchy & PDF Notes",
+        description:
+          "Batch Dashboard -> Responsive Subject Grid (3 cols tablet / 2 cols mobile) -> Chapter Accordion -> 1x–2x Video Player, progress sync, and downloadable PDFs.",
+      },
+      {
+        title: "ChatGPT-Style Gurukul AI Doubt Tutor",
+        description:
+          "Class/Board context switcher, animated '+' camera/gallery crop popover, structured Given -> Formula -> Steps -> Final Answer cards, and Reanimated History Drawer.",
+      },
+      {
+        title: "UPI-First Cashfree Checkout Architecture",
+        description:
+          "Complete Checkout -> Payment Method -> Enrollment Success UI engineered for Cashfree UPI Intent deep-linking and server-verified order sessions.",
+      },
+    ],
+    techDetails: [
+      {
+        layer: "Core Mobile & Routing",
+        items: ["React Native 0.88.1", "Expo SDK 58", "Expo Router", "React 19.3", "TypeScript (Strict)"],
+      },
+      {
+        layer: "UI System & Animations",
+        items: ["Tamagui v3.3", "Reanimated 4.7", "React Native Worklets", "Lucide Icons", "React Native SVG"],
+      },
+      {
+        layer: "State & Hardware Security",
+        items: ["Zustand 5", "Redux Toolkit 2.14", "AsyncStorage", "Expo SecureStore (Keychain / Keystore)"],
+      },
+      {
+        layer: "Media, Device & Services",
+        items: [
+          "YouTube Iframe",
+          "React Native WebView",
+          "Expo Screen Orientation",
+          "Expo Image Picker",
+          "Expo Notifications",
+          "Firebase Auth & Firestore",
+          "Formik & Yup",
+          "Cashfree PG Architecture",
+        ],
+      },
+    ],
+  },
+  {
     id: "annalaxmi",
     title: "AnnaLaxmi E-Commerce Ecosystem",
-    subtitle: "3 Connected Production Apps (Customer, Driver & Store)",
+    subtitle: "3 Connected Production Apps (Customer, Driver & Dark Store) • Solo Mobile Ownership",
     category: "mobile",
     secondaryCategory: "ecommerce",
     description:
-      "Engineered and maintained a full 3-app multi-sided ecosystem serving customers, delivery drivers, and grocery/retail merchants with seamless order dispatching and live tracking.",
-    metrics: ["3 Interconnected Apps", "~80ms API Response", "Optimistic Local Cart", "Live on Google Play"],
-    technologies: ["React Native", "TypeScript", "REST APIs", "Local Cart Cache", "Google Play Store"],
+      "Self-managed quick-commerce and dark-store ecosystem spanning 3 interconnected React Native CLI apps (Customer, Driver & Dark Store) with offline-first guest cart sync, zero-loader optimistic RTK Query updates, Razorpay SDK checkout, and throttled Google Maps live tracking.",
+    overview:
+      "Architected and delivered end-to-end with solo mobile ownership (reporting directly to the Engineering Manager and CEO) for AnnaLaxmi's in-house brand and multi-dark-store network. Designed for high reliability and zero perceived latency—combining Amazon/Instagram-style optimistic cart updates, offline guest cart & catalog caching via AsyncStorage, multi-store order acceptance and warehouse restocking/billing, and bandwidth-efficient Google Maps GPS tracking.",
+    metrics: [
+      "3 Production Apps",
+      "Optimistic RTK Cart",
+      "Offline Guest Cart Sync",
+      "30s / 60s GPS Polling",
+      "Razorpay SDK",
+      "Live on Google Play",
+    ],
+    technologies: [
+      "React Native CLI",
+      "TypeScript",
+      "Redux Toolkit",
+      "RTK Query",
+      "AsyncStorage",
+      "Google Maps SDK",
+      "Geolocation",
+      "Razorpay SDK",
+      "REST APIs",
+      "Google Play Store",
+    ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.iqannalaxmi",
     featured: true,
     highlights: [
-      "Built instant UI cart quantity feedback with local optimistic state before server confirmation",
-      "Achieved sub-80ms response times for key shopping and catalog browsing operations",
-      "Integrated real-time order lifecycle status, driver dispatch routing, and store notifications",
-      "Published and maintained stable releases on Google Play Store",
+      "Owned end-to-end architecture and production delivery of all 3 React Native CLI apps (Customer, Driver, Dark Store), reporting directly to the Manager and CEO",
+      "Implemented zero-loader Optimistic UI Cart (Amazon/Flipkart/Instagram pattern) via Redux Toolkit + RTK Query—quantity changes reflect instantly in local state before asynchronous backend confirmation",
+      "Built offline-first Guest Mode & catalog caching with AsyncStorage: guest users browse global search, product variants, and build carts offline with zero API calls, automatically batch-syncing their cart to the server upon login token generation",
+      "Integrated admin-validated discount coupons and Razorpay Payment SDK for secure, streamlined mobile checkout",
+      "Optimized live Google Maps tracking to prevent excessive API hits: Driver app emits geolocation every 1 minute while Customer app polls every 30 seconds, displaying shortcut route polylines and direct Driver ↔ Customer calling",
+      "Engineered Dark Store / Warehouse operations supporting real-time stock verification, multi-store order acceptance & driver dispatch, online inventory restocking, tax billing (invoice generation), and returns",
+      "Built reusable custom success/error UI components and offline product caching so browsing remains responsive even on unstable networks",
+    ],
+    architectureFlow: [
+      {
+        id: "customer-guest-app",
+        label: "Customer & Guest App",
+        icon: "Smartphone",
+        title: "Customer App (Phone Login + Guest Mode)",
+        subtitle: "Global Search, Product Varieties & Offline Catalog",
+        modulePath: "Customer App • com.iqannalaxmi",
+        description:
+          "Supports frictionless phone-number login alongside a full Guest/Demo browsing mode with global search, product variants, cached offline listings, and 1-year order history for authenticated users.",
+        points: [
+          "Home screen pairs Global Search with cached product listings and multi-variety detail views",
+          "Guest users can browse products and add items to cart without logging in or hitting backend APIs",
+          "Authenticated users unlock 1-year order history, in-progress tracking, and post-delivery feedback",
+        ],
+      },
+      {
+        id: "rtk-offline-sync",
+        label: "RTK Query & AsyncStorage",
+        icon: "Database",
+        title: "Optimistic State & Offline-to-Online Cart Sync",
+        subtitle: "Redux Toolkit + RTK Query + AsyncStorage",
+        modulePath: "Cart Slice • RTK Query Endpoints • Local Cache",
+        description:
+          "Combines instant optimistic UI mutations with AsyncStorage persistence so cart actions feel instantaneous (0ms loader) and guest carts seamlessly migrate to the server on login.",
+        points: [
+          "Tapping +/- updates Redux state immediately (Amazon/Instagram-style optimistic UX) while RTK Query syncs in the background",
+          "Guest cart items remain in AsyncStorage offline; on checkout login, token issuance triggers an automatic batch sync API call",
+          "Caches product catalog and theme preferences locally so products render reliably in low/offline connectivity",
+        ],
+      },
+      {
+        id: "razorpay-coupons",
+        label: "Coupons & Razorpay SDK",
+        icon: "CreditCard",
+        title: "Admin Coupons & Razorpay Checkout Flow",
+        subtitle: "Coupon Validation + Razorpay Payment SDK",
+        modulePath: "Checkout Flow • Razorpay SDK Integration",
+        description:
+          "Validates admin-configured discount coupons at checkout and completes order placement through the native Razorpay Payment SDK.",
+        points: [
+          "Prompts guest users for phone login before checkout so cart and order ownership bind cleanly to their auth token",
+          "Applies admin-verified coupon codes for instant order discounts prior to payment",
+          "Processes online checkout securely via Razorpay SDK and fires real-time store order notifications",
+        ],
+      },
+      {
+        id: "dark-store-app",
+        label: "Dark Store / Warehouse",
+        icon: "Store",
+        title: "Dark Store & Warehouse Management App",
+        subtitle: "Multi-Store Inventory, Dispatch, Billing & Returns",
+        modulePath: "Store / Dark Store App",
+        description:
+          "Empowers AnnaLaxmi's dark store managers to verify stock, accept incoming orders, dispatch nearby drivers, reorder inventory online, generate tax bills, and manage returns.",
+        points: [
+          "Receives instant order alerts; store staff verify physical stock before accepting and broadcasting to nearby drivers",
+          "Enables store managers to view inventory levels and place online restock orders when stock runs low",
+          "Generates formal tax bills (invoices) and handles full customer/order return workflows",
+        ],
+      },
+      {
+        id: "driver-dispatch",
+        label: "Driver App & GPS",
+        icon: "Truck",
+        title: "Driver Delivery & Earnings App",
+        subtitle: "Multi-Store Routing, Radius Tips & 1-Min Geolocation",
+        modulePath: "Driver App • Geolocation Service",
+        description:
+          "Notifies nearby drivers when a dark store accepts an order, routes them to the exact originating store, and tracks distance, tips, and date-filtered earnings.",
+        points: [
+          "Displays accepted store location across AnnaLaxmi's multi-store network and guides pickup -> drop via Google Maps shortcut paths",
+          "Supports distance/radius-based tip options for longer delivery routes",
+          "Emits driver GPS coordinates every 1 minute and tracks monthly/date-filtered earnings and delivered order logs",
+        ],
+      },
+      {
+        id: "live-tracking",
+        label: "Live Map & 1-Yr History",
+        icon: "MapPin",
+        title: "Throttled Live Tracking, Calling & Feedback",
+        subtitle: "30-Sec Map Polling + Polyline Route + Direct Call",
+        modulePath: "Order Tracking • Google Maps Polyline",
+        description:
+          "Provides real-time visibility from store pickup to doorstep delivery without overloading backend APIs.",
+        points: [
+          "Notifies the user once the driver picks up from the dark store and activates live map tracking",
+          "Customer app polls driver coordinates every 30 seconds and renders a live Google Maps polyline path",
+          "Unlocks direct Driver ↔ Customer calling during active delivery, followed by post-delivery feedback and 1-year order history",
+        ],
+      },
+    ],
+    flow: [
+      {
+        step: "01",
+        title: "Guest Browsing & Offline Cart Sync",
+        description:
+          "Users explore via Global Search and product varieties in Phone Login or Guest/Demo mode. Guest cart items save locally in AsyncStorage with zero API calls until checkout, when login generates a token and auto-syncs the entire cart to the server.",
+      },
+      {
+        step: "02",
+        title: "Optimistic Cart, Coupons & Razorpay",
+        description:
+          "RTK Query optimistic updates adjust item quantities instantaneously with no loaders. At checkout, admin-validated coupons apply discounts and Razorpay Payment SDK completes the order.",
+      },
+      {
+        step: "03",
+        title: "Dark Store Check & Driver Dispatch",
+        description:
+          "The originating Dark Store receives a notification, checks live warehouse stock, accepts the order, and dispatches nearby drivers. Store staff can also reorder stock online, generate tax bills, and process returns.",
+      },
+      {
+        step: "04",
+        title: "Throttled GPS Tracking & Completion",
+        description:
+          "Driver app pushes geolocation every 1 min and routes to the exact store then customer via Google Maps shortcuts. Customer app polls every 30s with a live polyline and direct calling, ending with feedback and 1-year order history.",
+      },
+    ],
+    features: [
+      {
+        title: "Customer App: Offline Guest Cart & Post-Login Sync",
+        description:
+          "Guest users browse cached products and build carts offline in AsyncStorage; logging in at checkout automatically syncs their local cart to their authenticated server session.",
+      },
+      {
+        title: "Customer App: Zero-Loader Optimistic Cart (RTK Query)",
+        description:
+          "Instant +/- quantity updates in Redux state inspired by Amazon/Flipkart/Instagram, paired with background API synchronization and cached catalog browsing.",
+      },
+      {
+        title: "Customer App: Global Search, Varieties & Razorpay Checkout",
+        description:
+          "Home global search, multi-variant product listings, admin-signed discount coupons, Razorpay SDK payments, and 1-year order history.",
+      },
+      {
+        title: "Throttled Google Maps Tracking & In-App Calling",
+        description:
+          "1-minute driver GPS updates and 30-second customer polling with live route polylines, shortcut navigation, and direct Driver ↔ Customer phone calls.",
+      },
+      {
+        title: "Driver App: Multi-Store Pickup, Radius Tips & Earnings Filter",
+        description:
+          "Routes drivers to the specific originating dark store, supports distance-based tips, and provides date-range filtered earnings and delivery records.",
+      },
+      {
+        title: "Dark Store App: Inventory, Restocking, Billing & Returns",
+        description:
+          "Warehouse-grade stock checks before order acceptance, online stock replenishment orders, formal tax billing, and end-to-end return management.",
+      },
+    ],
+    techDetails: [
+      {
+        layer: "Core Mobile & Architecture",
+        items: ["React Native CLI", "TypeScript", "Custom Success/Error UI Components", "Theme Persistence"],
+      },
+      {
+        layer: "State, Caching & Offline",
+        items: ["Redux Toolkit", "RTK Query (Optimistic Updates)", "AsyncStorage (Guest Cart & Product Cache)"],
+      },
+      {
+        layer: "Maps, Tracking & Comms",
+        items: ["Google Maps SDK", "Geolocation (1-min Driver / 30s Customer)", "Route Polylines", "Driver ↔ Customer Calling"],
+      },
+      {
+        layer: "Payments & Production",
+        items: ["Razorpay Payment SDK", "Admin Coupon Validation", "REST APIs", "Google Play Store"],
+      },
     ],
   },
   {

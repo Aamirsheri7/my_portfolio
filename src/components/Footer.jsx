@@ -49,7 +49,7 @@ export default function Footer() {
               <span style={{ fontWeight: '800', fontSize: '1.2rem', color: '#fff' }}>Mohammad Aamir</span>
             </div>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-dim)', maxWidth: '380px' }}>
-              Senior React Native & React.js Developer with 3.8+ years of expertise delivering high-performance cross-platform mobile and web applications.
+              Senior React Native & React.js Developer with 4+ years of expertise delivering high-performance cross-platform mobile and web applications.
             </p>
           </div>
 

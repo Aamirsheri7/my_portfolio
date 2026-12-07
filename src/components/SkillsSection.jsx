@@ -24,7 +24,7 @@ export default function SkillsSection() {
             Engineering <span className="gradient-text">Mastery</span> & Stack
           </h2>
           <p className="section-desc">
-            A battle-tested technology arsenal refined across 3.8+ years of delivering high-concurrency mobile
+            A battle-tested technology arsenal refined across 4+ years of delivering high-concurrency mobile
             and web applications.
           </p>
         </div>
