@@ -326,6 +326,7 @@ export const projectsData = [
       "Google Maps SDK",
       "Geolocation",
       "Razorpay SDK",
+      "Push Notifications",
       "REST APIs",
       "Google Play Store",
     ],
@@ -511,21 +512,211 @@ export const projectsData = [
   },
   {
     id: "vicard",
-    title: "Vicard – Digital Business Card",
-    subtitle: "Production App with 10,000+ Google Play Store Installs",
+    title: "Vicard – Digital Visiting Card & Hyperlocal Discovery",
+    subtitle: "Dual-Role Business Discovery, Card Snapshot Maker & Geo-Ad App • 10,000+ Play Store Installs",
     category: "mobile",
     secondaryCategory: "social",
     description:
-      "A high-growth digital visiting card creation, contact synchronization, and contactless networking platform with over 10K active installs worldwide.",
-    metrics: ["10K+ Play Store Installs", "Dynamic QR Generation", "Instant Contact Export"],
-    technologies: ["React Native", "Firebase", "Redux Toolkit", "QR Scanner/Generator", "Play Store"],
+      "Production React Native CLI platform (launched Nov 2023, 10,000+ Google Play installs) connecting local shopkeepers and nearby customers via digital visiting cards, location-based discovery, Google Maps directions, ₹49 business listings with AI promo videos, and area/district/pan-India push campaigns.",
+    overview:
+      "Built and scaled from scratch starting November 2023 to 10,000+ organic Google Play Store installs. Vicard solves hyperlocal discovery for new and existing businesses—for example, helping nearby customers immediately locate an imitation/artificial jewelry shop, view its digital visiting card, photos, and short video, get Google Maps directions, and contact the owner directly. Engineered heavily with custom React Native CLI code instead of fragile third-party libraries so upgrades stay stable, backed by Python (FastAPI), MySQL, Firebase Push Notifications, and Google Cloud / Maps APIs.",
+    metrics: [
+      "10K+ Play Store Installs",
+      "Launched Nov 2023",
+      "20+ Card Templates",
+      "5 Photos + 5s Video",
+      "Geo-Targeted Push Ads",
+      "Custom-Code Stability",
+    ],
+    technologies: [
+      "React Native CLI",
+      "Redux Toolkit",
+      "Python (FastAPI)",
+      "MySQL",
+      "Firebase Push Notifications",
+      "Google Maps SDK",
+      "Google Cloud APIs",
+      "Custom Card Snapshot Engine",
+      "AI Video Promo Flow",
+      "Google Play Store",
+    ],
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.vicard",
     featured: true,
     highlights: [
-      "Engineered responsive digital business card designer with instant preview and custom branding",
-      "Scaled the application to achieve 10,000+ organic Google Play Store installations",
-      "Integrated seamless vCard export, QR code generation, and fast offline-first caching",
-      "Managed versioning, automated bundle generation, and staged rollouts",
+      "Engineered a dual-role experience for Businessmen (full showcase, card maker, ads & paid notifications) and Customers (lightweight signup, hyperlocal shop search, directions & direct contact)",
+      "Built a custom Visiting Card Snapshot Engine: collecting 4 core fields (Name, Email, Phone, Address), auto-rendering 20+ card templates, and capturing the selected card view as a Base64/image asset bound directly to the profile",
+      "Enforced structured shop media showcases with top Home Advertisement Banners, nearby store feeds, and a 5-photo + 5-second video upload limit per business profile",
+      "Added ₹49 Business Registration unlocking expanded business descriptions, custom card options, and AI-generated promotional videos tailored to the shop's business model",
+      "Implemented paid Geo-Targeted Push Notification Campaigns via Firebase—allowing shopkeepers to notify Vicard's 10,000+ customer base across their local Area, District, or all of India when a new shop opens",
+      "Prioritized custom-written React Native CLI modules over heavy third-party packages alongside FastAPI + MySQL backend integration to avoid version-upgrade breakages across production releases",
+    ],
+    architectureFlow: [
+      {
+        id: "vicard-onboarding",
+        label: "Dual-Role Auth & OTP",
+        icon: "Smartphone",
+        title: "Customer & Businessman OTP Onboarding",
+        subtitle: "Role-Based Flows (Launched Nov 2023)",
+        modulePath: "Auth Flow • OTP Verification • Role Router",
+        description:
+          "Separates lightweight Customer registration from rich Businessman onboarding using OTP verification and Firebase device token registration.",
+        points: [
+          "Customers complete quick registration to immediately search nearby shops and categories",
+          "Businessmen verify via OTP, enter shop details, and unlock the Digital Visiting Card & Ad Studio",
+          "Registers FCM device tokens on login to power real-time and geo-targeted push notifications",
+        ],
+      },
+      {
+        id: "card-snapshot-engine",
+        label: "Card Snapshot Maker",
+        icon: "Image",
+        title: "20+ Template Builder & Snapshot Image Binding",
+        subtitle: "4 Core Fields -> Template Selection -> Image Export",
+        modulePath: "Custom Card Renderer • Snapshot Generator",
+        description:
+          "Auto-populates 20+ visiting card designs from 4 required fields and captures the chosen card as a portable image asset.",
+        points: [
+          "Collects 4 mandatory fields (Name, Email, Phone Number, Address) to populate 20 static templates cleanly",
+          "Captures a live snapshot of the chosen card, converts the encoded payload into an image, and binds it to the shop profile",
+          "Enforces profile media quotas of up to 5 business photos and a 5-second promotional video",
+        ],
+      },
+      {
+        id: "redux-custom-ui",
+        label: "Redux Toolkit & Custom UI",
+        icon: "Database",
+        title: "Redux Toolkit State & Upgrade-Safe Custom Code",
+        subtitle: "React Native CLI + Custom Components",
+        modulePath: "Redux Toolkit Store • Custom UI Modules",
+        description:
+          "Manages profile state, card listings, and search results with Redux Toolkit while minimizing third-party library risk.",
+        points: [
+          "Uses Redux Toolkit (without RTK Query) for predictable client state across card creation and directory feeds",
+          "Built mostly with custom React Native code rather than fragile third-party packages to prevent upgrade breakages",
+          "Powers fast offline card previews, top promotional banners, and instant vCard/contact sharing",
+        ],
+      },
+      {
+        id: "fastapi-mysql",
+        label: "Python FastAPI & MySQL",
+        icon: "Layers",
+        title: "FastAPI Backend & MySQL Business Directory",
+        subtitle: "Python FastAPI + MySQL + 10K+ User Base",
+        modulePath: "FastAPI REST Endpoints • MySQL Schema",
+        description:
+          "Handles business profiles, snapshot card assets, ₹49 registration records, AI promo video jobs, and location-indexed customer records.",
+        points: [
+          "Stores structured shop details, media references, and 10,000+ installed user profiles in MySQL",
+          "Exposes fast Python FastAPI endpoints for OTP auth, card saving, category search, and paid campaign triggers",
+          "Tracks ₹49 business upgrades and audience reach tiers (Area, District, Pan-India)",
+        ],
+      },
+      {
+        id: "maps-discovery",
+        label: "Google Maps Discovery",
+        icon: "Search",
+        title: "Location-Aware Search & Shop Directions",
+        subtitle: "Google Maps SDK + Google Cloud APIs",
+        modulePath: "Home Feed • Search • Map Directions",
+        description:
+          "Surfaces nearby shops to customers based on their live location and guides them directly to the storefront.",
+        points: [
+          "Displays top promotional ad banners followed by nearby business listings ranked for local discovery",
+          "Customers search specific categories (e.g., imitation/artificial jewelry) to discover new shops around them",
+          "Provides Google Maps directions and one-tap direct calling/contact to the shopkeeper",
+        ],
+      },
+      {
+        id: "monetization-fcm",
+        label: "₹49 Plan, AI Video & FCM",
+        icon: "Bell",
+        title: "AI Business Videos & Geo-Targeted Push Campaigns",
+        subtitle: "Firebase Push Notifications + ₹49 Registration",
+        modulePath: "FCM Campaigns • AI Video Promo Flow",
+        description:
+          "Drives shopkeeper monetization and hyperlocal footfall through AI promotional videos and paid push broadcasts.",
+        points: [
+          "₹49 registration unlocks business description, expanded card options, and AI-generated business promo videos",
+          "Businesses choose notification reach (Local Area, District, or India) and pay based on audience size",
+          "Broadcasts Firebase Push Notifications to Vicard's 10,000+ users alerting them to newly opened nearby shops",
+        ],
+      },
+    ],
+    flow: [
+      {
+        step: "01",
+        title: "Dual-Role Signup & OTP Verification",
+        description:
+          "Users sign up via OTP either as a Businessman (to advertise their shop and build cards) or as a Customer (lightweight profile focused on searching and contacting nearby stores), registering for Firebase Push Notifications.",
+      },
+      {
+        step: "02",
+        title: "Visiting Card Maker & Snapshot Binding",
+        description:
+          "Businessmen enter 4 core fields (Name, Email, Phone, Address) to preview 20+ card templates, select a card, and save—triggering a custom snapshot capture converted into an image bound to their shop profile alongside up to 5 photos and a 5s video.",
+      },
+      {
+        step: "03",
+        title: "Hyperlocal Search, Banners & Directions",
+        description:
+          "Customers open the Home feed featuring top advertisement banners and nearby business listings, search specific shops (e.g., imitation/artificial jewelry), view cards, get Google Maps directions, and contact owners directly.",
+      },
+      {
+        step: "04",
+        title: "₹49 Upgrade, AI Video & Geo-Push Ads",
+        description:
+          "Businessmen pay ₹49 to unlock expanded descriptions, extra cards, and AI-generated promotional videos, plus run paid Firebase push notification campaigns targeting customers by Area, District, or Pan-India across 10K+ users.",
+      },
+    ],
+    features: [
+      {
+        title: "Digital Visiting Card Builder & Snapshot Engine",
+        description:
+          "Transforms 4 fixed inputs (Name, Email, Phone, Address) into 20+ selectable card templates and exports the chosen card via custom snapshot-to-image binding.",
+      },
+      {
+        title: "Hyperlocal Business Discovery & Google Maps Directions",
+        description:
+          "Shows nearby shops based on user location with category search (e.g., imitation jewelry), top ad banners, one-tap contact, and Google Maps navigation.",
+      },
+      {
+        title: "Shop Media Showcase (5 Photos + 5s Video Limit)",
+        description:
+          "Enables shopkeepers to showcase up to 5 store photos and a 5-second promotional clip directly on their business profile.",
+      },
+      {
+        title: "₹49 Business Tier & AI Promo Video Generator",
+        description:
+          "Unlocks business descriptions, additional card designs, and AI-generated promotional videos aligned with the shop's business model.",
+      },
+      {
+        title: "Geo-Targeted Firebase Push Campaigns (Area / District / India)",
+        description:
+          "Lets businesses pay to broadcast new-shop-opening alerts via Firebase FCM to Vicard's 10,000+ user base by local area, district, or nationwide.",
+      },
+      {
+        title: "Upgrade-Safe Custom React Native CLI Architecture",
+        description:
+          "Built predominantly with custom React Native code, Redux Toolkit, Python FastAPI, MySQL, and Google Cloud APIs to stay resilient across version updates.",
+      },
+    ],
+    techDetails: [
+      {
+        layer: "Mobile App & State",
+        items: ["React Native CLI", "Redux Toolkit", "Custom UI & Card Snapshot Components"],
+      },
+      {
+        layer: "Backend & Database",
+        items: ["Python", "FastAPI", "MySQL", "REST APIs"],
+      },
+      {
+        layer: "Cloud, Location & Notifications",
+        items: ["Firebase (FCM Push Notifications)", "Google Cloud APIs", "Google Maps SDK"],
+      },
+      {
+        layer: "Growth, Media & Distribution",
+        items: ["AI Promotional Video Flow", "Geo-Targeted Push Campaigns", "Google Play Store (10K+ Installs)"],
+      },
     ],
   },
   {
@@ -537,7 +728,7 @@ export const projectsData = [
     description:
       "Next-generation mobile platform for cryptocurrency coin mining status, automated reward payouts, wallet balances, and real-time token tracking.",
     metrics: ["Live Token Tracking", "Zustand State", "RTK Query Cache", "High-Security Auth"],
-    technologies: ["React Native", "TypeScript", "Zustand", "RTK Query", "WebSockets"],
+    technologies: ["React Native", "TypeScript", "Zustand", "RTK Query", "WebSockets", "Push Notifications"],
     featured: true,
     highlights: [
       "Implemented Zustand for scalable client-side UI states and RTK Query for intelligent server caching",

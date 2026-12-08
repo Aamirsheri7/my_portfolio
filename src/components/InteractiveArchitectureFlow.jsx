@@ -9,6 +9,9 @@ import {
   Store,
   Truck,
   MapPin,
+  Bell,
+  Image,
+  Search,
   ArrowRight,
   Layers,
   CheckCircle2,
@@ -25,6 +28,9 @@ const iconMap = {
   Store,
   Truck,
   MapPin,
+  Bell,
+  Image,
+  Search,
   Layers,
 };
 
