@@ -96,41 +96,53 @@ export default function ContactSection({ onShowToast }) {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const submissionData = {
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      role_or_subject: formData.subject.trim() || 'Portfolio Inquiry',
-      message: formData.message.trim(),
-      _subject: `New Portfolio Message from ${formData.name.trim()}`,
-      _replyto: formData.email.trim(),
-      _template: 'table',
-      _captcha: 'false',
-    };
+    const payload = new FormData();
+    payload.append('name', formData.name.trim());
+    payload.append('email', formData.email.trim());
+    payload.append('role_or_subject', formData.subject.trim() || 'Portfolio Inquiry');
+    payload.append('message', formData.message.trim());
+    payload.append('_subject', `New Portfolio Message from ${formData.name.trim()}`);
+    payload.append('_replyto', formData.email.trim());
+    payload.append('_template', 'table');
+    payload.append('_captcha', 'false');
 
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
+          Accept: 'application/json',
         },
-        body: JSON.stringify(submissionData),
+        body: payload,
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result = {};
+      try {
+        result = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        result = {};
+      }
 
-      if (response.ok && (result.success === 'true' || result.success === true || result.message)) {
+      const isSuccess = result.success === 'true' || result.success === true;
+
+      if (response.ok && isSuccess) {
         setSubmitted(true);
         if (onShowToast) {
           onShowToast('Message sent successfully!');
         }
       } else {
-        throw new Error(result.message || 'Submission failed. Please try again.');
+        throw new Error(
+          result.message || `Server returned ${response.status}. Please use WhatsApp or direct email below.`
+        );
       }
     } catch (err) {
       console.error('Contact form submission error:', err);
+      const isNetworkFailure =
+        err?.name === 'TypeError' || /failed to fetch|network/i.test(err?.message || '');
       setErrorMessage(
-        'Could not send message through current network. You can also send via WhatsApp or direct email client below.'
+        isNetworkFailure
+          ? 'Could not reach form server (blocked by network/ad-blocker or FormSubmit limits). Please send via WhatsApp or direct email client below.'
+          : err.message
       );
     } finally {
       setIsSubmitting(false);
