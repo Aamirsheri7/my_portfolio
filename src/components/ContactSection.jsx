@@ -96,15 +96,26 @@ export default function ContactSection({ onShowToast }) {
     setIsSubmitting(true);
     setErrorMessage(null);
 
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim() || 'Project / Hiring Inquiry';
+    const trimmedMessage = formData.message.trim();
+    const submittedTimestamp = new Date().toLocaleString('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+
     const submissionPayload = {
       access_key: '06a47c61-61da-4485-8ad7-f6ff62d09720',
-      from_name: 'Mohammad Aamir Portfolio',
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      replyto: formData.email.trim(),
-      subject: `New Portfolio Message from ${formData.name.trim()}${formData.subject.trim() ? ` — ${formData.subject.trim()}` : ''}`,
-      role_or_subject: formData.subject.trim() || 'Portfolio Inquiry',
-      message: formData.message.trim(),
+      from_name: 'Mohammad Aamir | Portfolio',
+      subject: `[Portfolio Lead] ${trimmedName} — ${trimmedSubject}`,
+      replyto: trimmedEmail,
+      name: trimmedName,
+      email: trimmedEmail,
+      'Inquiry Subject': trimmedSubject,
+      Message: trimmedMessage,
+      'Submitted On': submittedTimestamp,
+      Source: typeof window !== 'undefined' ? window.location.origin : 'Portfolio Website',
     };
 
     try {
