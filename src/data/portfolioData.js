@@ -720,6 +720,212 @@ export const projectsData = [
     ],
   },
   {
+    id: "pouch-news",
+    title: "Pouch.news – Vertical Short-News Mobile App",
+    subtitle: "Maintainer & 50% Core Developer • Way2News / Reels-Style Reader & Legacy Refactor",
+    category: "mobile",
+    secondaryCategory: "media",
+    description:
+      "React Native CLI short-news mobile application delivering Way2SMS/Inshorts-style breaking news banners, personalized interest filters, 30/70 image-to-summary cards, Instagram Reels-style vertical swipe pagination, multi-provider social/OTP auth, and optimistic bookmarking.",
+    overview:
+      "Joined Pouch.news as both App Maintainer and 50% Core Developer—taking over an unstable single-file monolithic codebase from the previous implementation, decomposing it into modular components, and engineering the remaining core product flows. Built with React Native CLI, TypeScript, Firebase (Phone OTP & Push Notifications), Google/Facebook/Apple Sign-In, and custom upgrade-safe gesture & pagination logic.",
+    metrics: [
+      "Maintainer + 50% Dev",
+      "Reels-Style FlatList Paging",
+      "30/70 Reader + Slide-to-More",
+      "Optimistic Bookmark Sync",
+      "4 Auth Providers",
+    ],
+    technologies: [
+      "React Native CLI",
+      "TypeScript",
+      "Firebase Phone Auth",
+      "Firebase Push Notifications",
+      "Google Login",
+      "Apple Login (iOS)",
+      "Facebook Login",
+      "FlatList Paging & Gestures",
+      "Custom Upgrade-Safe Code",
+    ],
+    featured: true,
+    highlights: [
+      "Worked as App Maintainer & 50% Core Developer: refactored a monolithic single-file legacy screen into clean, modular React Native components",
+      "Eliminated scroll jank and redundant function re-creations across vertical news feeds using useMemo, useCallback, and memoized FlatList row components",
+      "Fixed responsive full-screen card sizing bugs where vertical news cards failed to cover the bottom viewport across devices using dynamic window dimensions, SafeArea handling, FlatList pagination, and gesture tuning",
+      "Resolved slow Bookmark/Favorite API latency by updating local state optimistically on tap and syncing to the backend asynchronously—making bookmarking instantaneous",
+      "Integrated 4 authentication methods: Firebase Phone OTP (Name + Email + Mobile), Google Login, Facebook Login, and Apple Sign-In for iOS, alongside Firebase Push Notifications",
+      "Relied primarily on custom React Native CLI code instead of fragile third-party packages to keep the app resilient against future React Native version upgrades",
+    ],
+    architectureFlow: [
+      {
+        id: "pouch-auth",
+        label: "Multi-Auth & OTP",
+        icon: "ShieldCheck",
+        title: "Signup, Social Logins & Firebase Phone OTP",
+        subtitle: "Mobile/Email/Name + Google + Facebook + Apple (iOS)",
+        modulePath: "Auth Flow • Firebase Phone Auth • Social SDKs",
+        description:
+          "Streamlined Way2SMS-style onboarding allowing users to sign up with Name, Email, and Mobile Number verified via Firebase Phone Auth, or sign in via Google, Facebook, or Apple Login (iOS).",
+        points: [
+          "Verifies phone numbers securely using Firebase Phone Authentication OTP",
+          "Supports Google Sign-In, Facebook Login, and Apple Login for iOS compliance",
+          "Registers Firebase Push Notification tokens for breaking news alerts",
+        ],
+      },
+      {
+        id: "pouch-interests",
+        label: "Interest Onboarding",
+        icon: "Sparkles",
+        title: "Post-Signup Category & Interest Selector",
+        subtitle: "Personalized News Feed Seeding",
+        modulePath: "Interest Selector • Category Filter Store",
+        description:
+          "Captures user reading preferences right after signup so the home feed and filter chips are personalized from session one.",
+        points: [
+          "Users pick topics such as Technology, Hospitality Management, Cricket, and Sports",
+          "Seeds home feed queries and bottom/horizontal category filter pills dynamically",
+          "Allows instant one-tap switching between selected interests on the Home screen",
+        ],
+      },
+      {
+        id: "pouch-home-feed",
+        label: "Home Banner & Filters",
+        icon: "Newspaper",
+        title: "Hot News Banner & Category-Filtered Feed",
+        subtitle: "Modular Components + useMemo / useCallback",
+        modulePath: "Home Feed • Banner Carousel • Filter Bar",
+        description:
+          "Refactored from a single-file legacy monolith into modular UI components with memoized selectors and callbacks.",
+        points: [
+          "Top Hot/Breaking News Banner highlights trending stories above the main listing",
+          "Interactive category filters render only the user's chosen topics cleanly",
+          "Decomposed legacy single-page code into reusable components with useMemo & useCallback",
+        ],
+      },
+      {
+        id: "pouch-reels-reader",
+        label: "30/70 Reels Reader",
+        icon: "Smartphone",
+        title: "30/70 News Card & Reels-Style Vertical Paging",
+        subtitle: "FlatList Pagination + Gestures + Responsive Viewport",
+        modulePath: "Reader Screen • Custom Gesture & Paging Engine",
+        description:
+          "Displays a 30% top hero image and 70% headline + 10–15 line short news summary with vertical Instagram Reels-style snap scrolling.",
+        points: [
+          "30% screen height dedicated to the article image; 70% to headline and 10–15 line summary",
+          "Vertical swipe snaps story-to-story via FlatList pagination, getItemLayout, and gesture handlers",
+          "Fixed bottom-edge responsive viewport clipping across Android & iOS screen sizes",
+        ],
+      },
+      {
+        id: "pouch-slide-source",
+        label: "Slide-to-More Source",
+        icon: "Search",
+        title: "Slide-to-More Full Article Transition",
+        subtitle: "Custom Gesture -> Original Publisher Page",
+        modulePath: "Slide-to-More Gesture • Source Reader",
+        description:
+          "Lets readers jump smoothly from the concise 10–15 line summary into the full original source article.",
+        points: [
+          "Bottom 'Slide to More' gesture opens the original news resource page for deep reading",
+          "Built with custom gesture handling to avoid brittle third-party dependency conflicts",
+          "Maintains reader scroll position cleanly when returning back to the short-news feed",
+        ],
+      },
+      {
+        id: "pouch-bookmarks",
+        label: "Optimistic Bookmarks",
+        icon: "Bookmark",
+        title: "Instant Local Bookmarking & Background Sync",
+        subtitle: "Zero-Lag Local State -> Async Backend Persistence",
+        modulePath: "Bookmark Action • Bookmarks Screen",
+        description:
+          "Solved sluggish bookmark/favorite API delays by decoupling instant UI feedback from backend persistence.",
+        points: [
+          "Right-side Bookmark toggle updates local state instantaneously with zero loader lag",
+          "Persists saved articles asynchronously to the backend and syncs the dedicated Bookmarks tab",
+          "Keeps user reading flow uninterrupted even on slower mobile networks",
+        ],
+      },
+    ],
+    flow: [
+      {
+        step: "01",
+        title: "Signup, Multi-Provider Auth & Interests",
+        description:
+          "Users sign up with Name, Email, and Mobile Number (verified via Firebase Phone Auth) or via Google, Facebook, or Apple Login (iOS), then pick favorite categories like Technology, Hospitality Management, Cricket, and Sports.",
+      },
+      {
+        step: "02",
+        title: "Hot News Banner & Filtered Home Feed",
+        description:
+          "The Home screen displays a trending Hot News banner at the top and category-filtered news listings below, allowing quick filtering across the user's selected topics.",
+      },
+      {
+        step: "03",
+        title: "30/70 Short-News Reader & Reels-Style Swipe",
+        description:
+          "Tapping a story opens a responsive full-screen card (30% image, 70% headline + 10–15 line summary) with Instagram Reels-style vertical FlatList pagination and a bottom 'Slide to More' gesture to read the full source page.",
+      },
+      {
+        step: "04",
+        title: "Optimistic Bookmarking & Modular Performance",
+        description:
+          "Right-side bookmarking updates local state instantly before background API sync, backed by refactored modular components, useMemo/useCallback optimization, and upgrade-safe custom React Native code.",
+      },
+    ],
+    features: [
+      {
+        title: "4-Way Auth & Firebase Push Notifications",
+        description:
+          "Firebase Phone OTP verification alongside Google Login, Facebook Login, Apple Login (iOS), and breaking news Push Notifications.",
+      },
+      {
+        title: "Interest-Based News Personalization",
+        description:
+          "Post-signup topic selector (Technology, Hospitality Management, Cricket, Sports, etc.) drives tailored Home feeds and category filter chips.",
+      },
+      {
+        title: "30/70 Split Short-News Card & Slide-to-More",
+        description:
+          "Clean 30% hero image / 70% headline + 10–15 line summary layout with a bottom Slide-to-More gesture opening the full source article.",
+      },
+      {
+        title: "Instagram Reels-Style Vertical Paging (Fixed Responsiveness)",
+        description:
+          "Full-screen vertical snap scrolling powered by FlatList pagination, dynamic viewport sizing, and gesture handling across device sizes.",
+      },
+      {
+        title: "Optimistic Right-Side Bookmarking",
+        description:
+          "Instant UI bookmark toggle saved in local state first and synced asynchronously to the backend, feeding a dedicated Bookmarks view.",
+      },
+      {
+        title: "Legacy Monolith Rescue & Upgrade-Safe Custom Code",
+        description:
+          "Broke down single-file legacy code into modular components optimized with useMemo/useCallback and custom React Native CLI modules for long-term stability.",
+      },
+    ],
+    techDetails: [
+      {
+        layer: "Core Mobile & Architecture",
+        items: ["React Native CLI", "TypeScript", "Modular Component Refactoring", "Custom Upgrade-Safe Code"],
+      },
+      {
+        layer: "Performance & Gestures",
+        items: ["FlatList Pagination (Reels-Style)", "Custom Gestures & Slide-to-More", "useMemo & useCallback", "Optimistic Local State"],
+      },
+      {
+        layer: "Authentication & Cloud",
+        items: ["Firebase Phone Auth (OTP)", "Firebase Push Notifications", "Google Login", "Apple Login (iOS)", "Facebook Login"],
+      },
+      {
+        layer: "Engagement & Reading UX",
+        items: ["Interest Category Filters", "Hot News Banners", "30/70 Short-News Reader", "Bookmarks Sync"],
+      },
+    ],
+  },
+  {
     id: "orlla",
     title: "Orlla – Blockchain Mining Rewards Platform",
     subtitle: "Real-Time Token Tracking & Mining Mobile App",

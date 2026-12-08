@@ -12,6 +12,8 @@ import {
   Bell,
   Image,
   Search,
+  Bookmark,
+  Newspaper,
   ArrowRight,
   Layers,
   CheckCircle2,
@@ -31,6 +33,8 @@ const iconMap = {
   Bell,
   Image,
   Search,
+  Bookmark,
+  Newspaper,
   Layers,
 };
 
