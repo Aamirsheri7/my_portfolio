@@ -76,7 +76,10 @@ export default function App() {
       <div className="glow-blob-3" />
 
       {/* Main Navigation */}
-      <Navbar onNavigateSection={handleNavigateSection} />
+      <Navbar
+        onNavigateSection={handleNavigateSection}
+        isProjectDetailPage={Boolean(selectedProject)}
+      />
 
       {/* Main Content Flow */}
       <main>

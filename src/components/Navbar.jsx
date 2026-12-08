@@ -1,32 +1,103 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Smartphone, Download, MessageSquare, ExternalLink, Send } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, MessageSquare, Send } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ onNavigateSection }) {
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Live Apps', href: '#simulator' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Achievements', href: '#achievements' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export default function Navbar({ onNavigateSection, isProjectDetailPage = false }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('#about');
+  const [hoveredHref, setHoveredHref] = useState(null);
+  const clickScrollLockRef = useRef(false);
+  const clickLockTimerRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
+    const updateActiveSection = () => {
+      setIsScrolled(window.scrollY > 30);
+
+      if (isProjectDetailPage) {
+        setActiveSection('#projects');
+        return;
+      }
+
+      if (clickScrollLockRef.current) return;
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        setActiveSection('#contact');
+        return;
+      }
+
+      const viewportAnchor = 170;
+      const sections = navLinks
+        .map((link) => {
+          const el = document.querySelector(link.href);
+          if (!el) return null;
+          return { href: link.href, top: el.getBoundingClientRect().top };
+        })
+        .filter(Boolean);
+
+      if (sections.length === 0) return;
+
+      // Pick the section closest to (and above) the top anchor
+      const passed = sections.filter((s) => s.top <= viewportAnchor);
+      if (passed.length > 0) {
+        const current = passed.reduce((best, item) => (item.top > best.top ? item : best), passed[0]);
+        setActiveSection(current.href);
       } else {
-        setIsScrolled(false);
+        // Fallback to topmost section in DOM
+        const firstVisible = sections.reduce((best, item) => (item.top < best.top ? item : best), sections[0]);
+        setActiveSection(firstVisible.href);
       }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Live Apps', href: '#simulator' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Achievements', href: '#achievements' },
-    { name: 'Contact', href: '#contact' },
-  ];
+    const releaseLockOnUserInput = () => {
+      clickScrollLockRef.current = false;
+      if (clickLockTimerRef.current) {
+        clearTimeout(clickLockTimerRef.current);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('wheel', releaseLockOnUserInput, { passive: true });
+    window.addEventListener('touchstart', releaseLockOnUserInput, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('wheel', releaseLockOnUserInput);
+      window.removeEventListener('touchstart', releaseLockOnUserInput);
+      if (clickLockTimerRef.current) {
+        clearTimeout(clickLockTimerRef.current);
+      }
+    };
+  }, [isProjectDetailPage]);
+
+  const handleNavClick = (e, href) => {
+    setActiveSection(href);
+    clickScrollLockRef.current = true;
+    if (clickLockTimerRef.current) {
+      clearTimeout(clickLockTimerRef.current);
+    }
+    clickLockTimerRef.current = setTimeout(() => {
+      clickScrollLockRef.current = false;
+    }, 750);
+
+    if (onNavigateSection) {
+      e.preventDefault();
+      onNavigateSection(href);
+    }
+  };
 
   return (
     <header
@@ -52,12 +123,7 @@ export default function Navbar({ onNavigateSection }) {
         {/* Brand Logo */}
         <a
           href="#about"
-          onClick={(e) => {
-            if (onNavigateSection) {
-              e.preventDefault();
-              onNavigateSection('#about');
-            }
-          }}
+          onClick={(e) => handleNavClick(e, '#about')}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -97,32 +163,44 @@ export default function Navbar({ onNavigateSection }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '1.8rem',
+            gap: '0.35rem',
           }}
           className="desktop-nav"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => {
-                if (onNavigateSection) {
-                  e.preventDefault();
-                  onNavigateSection(link.href);
-                }
-              }}
-              style={{
-                fontSize: '0.92rem',
-                fontWeight: '500',
-                color: 'var(--text-muted)',
-                transition: 'color 0.2s ease',
-              }}
-              onMouseEnter={(e) => (e.target.style.color = 'var(--accent-cyan)')}
-              onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = (isProjectDetailPage ? '#projects' : activeSection) === link.href;
+            const isHovered = hoveredHref === link.href;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                onMouseEnter={() => setHoveredHref(link.href)}
+                onMouseLeave={() => setHoveredHref(null)}
+                style={{
+                  fontSize: '0.9rem',
+                  fontWeight: isActive ? '700' : '500',
+                  color: isActive
+                    ? '#070a12'
+                    : isHovered
+                      ? 'var(--accent-cyan-light)'
+                      : 'var(--text-muted)',
+                  background: isActive
+                    ? '#ffffff'
+                    : isHovered
+                      ? 'rgba(255, 255, 255, 0.06)'
+                      : 'transparent',
+                  padding: '0.45rem 0.9rem',
+                  borderRadius: 'var(--radius-full)',
+                  boxShadow: isActive ? '0 4px 16px rgba(255, 255, 255, 0.18)' : 'none',
+                  transition: 'all 0.22s ease',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {link.name}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Desktop Right CTAs */}
@@ -140,12 +218,7 @@ export default function Navbar({ onNavigateSection }) {
 
           <a
             href="#contact"
-            onClick={(e) => {
-              if (onNavigateSection) {
-                e.preventDefault();
-                onNavigateSection('#contact');
-              }
-            }}
+            onClick={(e) => handleNavClick(e, '#contact')}
             className="btn btn-primary btn-sm"
           >
             <span>Let's Talk</span>
@@ -190,28 +263,31 @@ export default function Navbar({ onNavigateSection }) {
             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.8)',
           }}
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => {
-                setMobileMenuOpen(false);
-                if (onNavigateSection) {
-                  e.preventDefault();
-                  onNavigateSection(link.href);
-                }
-              }}
-              style={{
-                fontSize: '1.05rem',
-                fontWeight: '600',
-                color: 'var(--text-main)',
-                padding: '0.6rem 0',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-              }}
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = (isProjectDetailPage ? '#projects' : activeSection) === link.href;
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => {
+                  setMobileMenuOpen(false);
+                  handleNavClick(e, link.href);
+                }}
+                style={{
+                  fontSize: '1.02rem',
+                  fontWeight: isActive ? '700' : '600',
+                  color: isActive ? '#070a12' : 'var(--text-main)',
+                  background: isActive ? '#ffffff' : 'transparent',
+                  padding: '0.65rem 1rem',
+                  borderRadius: isActive ? '12px' : '0',
+                  borderBottom: isActive ? 'none' : '1px solid rgba(255, 255, 255, 0.05)',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {link.name}
+              </a>
+            );
+          })}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
             <a
@@ -230,10 +306,7 @@ export default function Navbar({ onNavigateSection }) {
               className="btn btn-primary"
               onClick={(e) => {
                 setMobileMenuOpen(false);
-                if (onNavigateSection) {
-                  e.preventDefault();
-                  onNavigateSection('#contact');
-                }
+                handleNavClick(e, '#contact');
               }}
             >
               <Send size={18} />
