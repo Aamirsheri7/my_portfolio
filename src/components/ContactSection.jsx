@@ -96,23 +96,25 @@ export default function ContactSection({ onShowToast }) {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const payload = new FormData();
-    payload.append('name', formData.name.trim());
-    payload.append('email', formData.email.trim());
-    payload.append('role_or_subject', formData.subject.trim() || 'Portfolio Inquiry');
-    payload.append('message', formData.message.trim());
-    payload.append('_subject', `New Portfolio Message from ${formData.name.trim()}`);
-    payload.append('_replyto', formData.email.trim());
-    payload.append('_template', 'table');
-    payload.append('_captcha', 'false');
+    const submissionPayload = {
+      access_key: '06a47c61-61da-4485-8ad7-f6ff62d09720',
+      from_name: 'Mohammad Aamir Portfolio',
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      replyto: formData.email.trim(),
+      subject: `New Portfolio Message from ${formData.name.trim()}${formData.subject.trim() ? ` — ${formData.subject.trim()}` : ''}`,
+      role_or_subject: formData.subject.trim() || 'Portfolio Inquiry',
+      message: formData.message.trim(),
+    };
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: payload,
+        body: JSON.stringify(submissionPayload),
       });
 
       const rawText = await response.text();
@@ -123,9 +125,7 @@ export default function ContactSection({ onShowToast }) {
         result = {};
       }
 
-      const isSuccess = result.success === 'true' || result.success === true;
-
-      if (response.ok && isSuccess) {
+      if (response.ok && result.success === true) {
         setSubmitted(true);
         if (onShowToast) {
           onShowToast('Message sent successfully!');
@@ -141,7 +141,7 @@ export default function ContactSection({ onShowToast }) {
         err?.name === 'TypeError' || /failed to fetch|network/i.test(err?.message || '');
       setErrorMessage(
         isNetworkFailure
-          ? 'Could not reach form server (blocked by network/ad-blocker or FormSubmit limits). Please send via WhatsApp or direct email client below.'
+          ? 'Could not reach form server through current network. You can also send via WhatsApp or direct email client below.'
           : err.message
       );
     } finally {
